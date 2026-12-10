@@ -108,52 +108,6 @@
 
 ---
 
-## 在本地打开
-
-```bash
-git clone https://github.com/<你的用户名>/<仓库名>.git
-cd <仓库名>
-# 直接双击 frame803.html，或者起一个本地静态服务：
-python -m http.server 8000
-# 浏览器打开 http://localhost:8000/frame803.html
-```
-
-`frame803.html` 是**完全自包含**的单文件：CSS、JS、图标全部内联，没有任何外部请求，断网也能用。
-
----
-
-## 仓库结构
-
-```
-frame803.html          ← 成品单文件，直接部署 / 分发这个
-docs/                  ← README 用截图
-src/                   ← 未打包的源码（base.css、themes/、js/）
-build.py               ← 把 src/ 内联成 frame803.html
-tests/geometry.test.js ← 几何单测（30 项）
-tools/                 ← Playwright 截图与交互回归脚本
-design-demos/          ← 早期三个设计方向的初稿与对比图（仅存档）
-spec.md                ← 需求与约束
-polish-log.md          ← 每轮迭代发现的问题和改动记录
-```
-
-如果你想改代码：编辑 `src/` 里的文件，然后运行
-
-```bash
-python build.py        # 生成 frame803.html
-node tests/geometry.test.js
-```
-
----
-
-## 部署到 GitHub Pages
-
-仓库设置 → **Pages** → Source 选 `Deploy from a branch` → 分支选 `main`、目录选 `/ (root)` → 保存。
-等一两分钟后访问 `https://<你的用户名>.github.io/<仓库名>/frame803.html` 即可。
-
-因为整页只有一个 HTML 文件、不依赖任何同目录资源，放在子路径下（`/仓库名/`）也能正常工作。
-
----
-
 ## 许可
 
-工具代码可自由使用与修改。`assets/demo/` 里的示例照片来自 Wikimedia Commons，各自的作者与许可见 [assets/demo/CREDITS.md](assets/demo/CREDITS.md)。
+工具代码可自由使用与修改。示例照片来自Wikimedia Commons。
